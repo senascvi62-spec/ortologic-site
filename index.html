@@ -177,6 +177,9 @@
   .vselo-short{background:rgba(255,80,80,.18);color:#ff8a8a;}
   .vfix .vselo{background:rgba(34,197,143,.22);color:var(--accent-2);}
   .vnada{display:none;color:var(--text-dim);margin-top:12px;}
+  .aviso-mii{background:linear-gradient(135deg,#ff8a3b,#ffcc33);color:#1a1200;padding:12px 0;font-size:.98rem;}
+  .aviso-mii .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;justify-content:center;text-align:center;}
+  .aviso-mii .btn{padding:8px 16px;background:#1a1200;color:#ffcc33;box-shadow:none;}
 </style>
 </head>
 <body>
@@ -187,11 +190,19 @@
     <nav class="top">
       <a href="#sobre">Empresa</a>
       <a href="#ortofactory">OrtoFactory</a>
+      <a href="#servicos">Serviços</a>
       <a href="#videos">Vídeos</a>
       <a href="#contato">Contato</a>
     </nav>
   </div>
 </header>
+
+<div class="aviso-mii">
+  <div class="wrap">
+    <strong>⏳ O SAP MII sai da manutenção principal em dezembro de 2027.</strong> Sua fábrica já sabe para onde vai?
+    <a class="btn btn-primary" href="#servicos">Avaliar meu SAP MII</a>
+  </div>
+</div>
 
 <section class="hero">
   <div class="wrap">
@@ -201,6 +212,7 @@
     <div class="cta-row">
       <a class="btn btn-primary" href="#contato">Falar com o Diretor Comercial</a>
       <a class="btn btn-ghost" href="#ortofactory">Conhecer o OrtoFactory</a>
+      <a class="btn btn-ghost" href="#servicos">🛠️ Migração de SAP MII</a>
       <a class="btn btn-ghost" href="#videos">🎬 Ver os vídeos</a>
     </div>
   </div>
@@ -267,6 +279,39 @@
       <a class="pill deck-link" href="https://youtu.be/DoQT4rUFAOE" target="_blank" rel="noopener">🎬 Assistir Apresentação Técnica (vídeo narrado em português)</a>
       <a class="pill deck-link" href="https://youtu.be/H_2n9L5O9e8" target="_blank" rel="noopener" lang="en">🎬 Watch the Technical Presentation (narrated video in English)</a>
       <a class="pill deck-link" href="https://www.youtube.com/@OrtoLogic?sub_confirmation=1" target="_blank" rel="noopener">🔔 Inscreva-se no canal da OrtoLogic no YouTube</a>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <h2 class="section-title">Serviços: migração de SAP MII</h2>
+    <p class="section-sub">A manutenção principal do SAP MII termina em <strong>dezembro de 2027</strong> e a versão 15.5 é a última. A migração não é uma atualização: telas, lógicas e integrações precisam ser refeitas no sistema de destino. Quem começa cedo decide com calma; quem deixa para 2027 decide no susto.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🔎</div>
+        <h3>Avaliação do SAP MII — preço fechado</h3>
+        <p>Em 2 a 3 semanas: inventário de tudo o que roda no MII (transações, consultas, telas, agendamentos, integrações com o ERP e com as máquinas), complexidade de cada parte, o que pode ser descartado, opções de destino e estimativa de esforço. A decisão sobre 2027 sai do achismo e vai para o papel, com números.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🚚</div>
+        <h3>Migração do SAP MII</h3>
+        <p>Para o SAP Digital Manufacturing, para outro MES ou para o OrtoFactory, na indústria farmacêutica. Trabalho direto com a sua fábrica ou como reforço da equipe da sua consultoria ou parceiro SAP.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔗</div>
+        <h3>Integração do ERP com o chão de fábrica</h3>
+        <p>Ordens, consumos, apontamentos, estoques e dados das máquinas conversando entre o ERP, o MES e os equipamentos, com fila de reenvio quando um dos lados cai e nada se perde.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📋</div>
+        <h3>Validação de sistemas computadorizados</h3>
+        <p>Documentação de validação no padrão GMP: requisitos do usuário, especificação funcional, matriz de rastreabilidade, IQ, OQ e PQ, e testes executados e registrados, com assinatura eletrônica e trilha de auditoria conforme a Parte 11.</p>
+      </div>
+    </div>
+    <div class="cta-row" style="margin-top:16px">
+      <a class="btn btn-primary" href="https://wa.me/5519996277275?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20a%20migra%C3%A7%C3%A3o%20do%20SAP%20MII" target="_blank" rel="noopener">📱 Agendar 20 minutos pelo WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:sergio.vieira@ortologic.com.br?subject=Migra%C3%A7%C3%A3o%20do%20SAP%20MII">✉️ Pedir a avaliação por e-mail</a>
     </div>
   </div>
 </section>
@@ -482,7 +527,7 @@
 <footer>
   <div class="wrap">
     <div class="fmark">OrtoLogic Soluções em TI</div>
-    <div>www.ortologic.com.br — Demonstração do OrtoFactory</div>
+    <div>www.ortologic.com.br — OrtoFactory e migração de SAP MII</div>
   </div>
 </footer>
 
