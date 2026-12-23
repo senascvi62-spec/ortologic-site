@@ -185,7 +185,7 @@
   header.site .wrap{padding:10px 24px;gap:16px;flex-wrap:wrap;}
   .brand .mark{width:48px;height:48px;}
   .abas{display:flex;gap:6px;flex-wrap:wrap;}
-  .abas button{padding:10px 16px;border-radius:10px;border:1px solid transparent;background:none;color:var(--text-dim);font:600 .93rem/1.2 inherit;font-family:inherit;cursor:pointer;}
+  .abas button{padding:10px 12px;border-radius:10px;border:1px solid transparent;background:none;color:var(--text-dim);font:600 .93rem/1.2 inherit;font-family:inherit;cursor:pointer;}
   .abas button:hover{color:var(--text);border-color:var(--border);}
   .abas button[aria-selected=true]{color:var(--text);background:var(--card);border-color:var(--accent);}
   .abas button.destaque{color:#06121f;background:linear-gradient(135deg,var(--accent),var(--accent-2));font-weight:800;}
@@ -206,23 +206,55 @@
   .avx>.cab{border-top:0;font-weight:800;background:var(--card);} .avx .dep{background:rgba(34,197,143,.09);} .avx .ant{color:var(--text-dim);}
   .prazo{border-left:4px solid #ffcc33;background:var(--card);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 20px;max-width:860px;}
   .painel .btn{border:0;font-family:inherit;cursor:pointer;} .painel .btn-ghost{background:none;border:1px solid var(--border);}
+  .quadros{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media (max-width:1000px){.quadros{grid-template-columns:1fr 1fr;}}
+  .quadros.tres{grid-template-columns:repeat(3,1fr);} @media (max-width:800px){.quadros.tres{grid-template-columns:1fr;}}
+  header.site .wrap{flex-direction:column;align-items:stretch;gap:10px;}
+  @media (min-width:1100px){header.site .wrap{max-width:1240px;}}
+  .abas button{flex:1 1 auto;padding:10px 8px;}
+  .abas button,.abas button.destaque{color:#07121f;font-weight:700;border:2px solid transparent;background:linear-gradient(135deg,var(--c1),var(--c2)) border-box;box-shadow:none;}
+  .abas button:hover{color:#07121f;filter:brightness(1.12);border-color:transparent;}
+  .abas button[aria-selected=true],.abas button.destaque[aria-selected=true]{color:#07121f;background:linear-gradient(135deg,var(--c1),var(--c2)) border-box;border-color:#fff;box-shadow:0 0 16px var(--c1);}
+  #aba-empresa{--c1:#8ec5ff;--c2:#5b9dff;} #aba-papel{--c1:#ffe27a;--c2:#ffb03b;} #aba-ortofactory{--c1:#3ba7ff;--c2:#22c58f;}
+  #aba-validacoes{--c1:#a6f0c6;--c2:#35c9a5;} #aba-nossos-servicos{--c1:#d9b8ff;--c2:#a583ff;} #aba-servicos{--c1:#ffb03b;--c2:#ff6a55;}
+  @media (max-width:700px){header.site{position:static;} #aba-servicos{grid-column:1/-1;}}
+  .painel.fim{background:radial-gradient(90% 60% at 50% 0,rgba(255,60,30,.28),transparent 70%),linear-gradient(#1d0a0c,#0b1220);}
+  .painel.fim h1 span{background:linear-gradient(135deg,#ffcc33,#ff5a3c);-webkit-background-clip:text;background-clip:text;}
+  .painel.fim .card{border-color:rgba(255,110,80,.35);background:rgba(40,14,18,.75);} .painel.fim .card .icon{background:rgba(255,110,60,.15);border-color:rgba(255,110,60,.4);}
+  .alarme{color:#ffcc33;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.85rem;margin:0 0 8px;}
+  .relogio{margin:0 0 14px;font-size:1.05rem;} .relogio strong{font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;color:#ff6a45;margin-right:10px;font-variant-numeric:tabular-nums;text-shadow:0 0 28px rgba(255,90,50,.6);}
+  .painel .btn-ghost,#vmais{border:0;color:#07121f;font-weight:700;background:linear-gradient(135deg,#d9b8ff,#8fa8ff);}
+  .painel .btn-ghost[data-ir=papel]{background:linear-gradient(135deg,#ffe27a,#ffb03b);} .painel .btn-ghost[data-ir=servicos]{background:linear-gradient(135deg,#ffb03b,#ff6a55);}
+  .btn:hover,.vbar button:hover,.contact-links a.pill:hover{filter:brightness(1.12);}
+  .vbar button{border:2px solid transparent;color:#07121f;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2)) border-box;}
+  .vbar button.on{color:#07121f;border-color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2)) border-box;box-shadow:0 0 14px var(--c1);}
+  .vbar button[data-f=todos]{--c1:#8ec5ff;--c2:#35c9a5;} .vbar button[data-f=video]{--c1:#ffe27a;--c2:#ffb03b;} .vbar button[data-f=short]{--c1:#ffb0a0;--c2:#ff7a7a;}
+  .contact-links a.pill{border:0;color:#07121f;font-weight:700;background:linear-gradient(135deg,var(--c1,#8ec5ff),var(--c2,#5b9dff));}
+  .contact-links a[href*="wa.me"]{--c1:#a6f0c6;--c2:#2fc77f;} .contact-links a[href^=mailto]{--c1:#ffe27a;--c2:#ffb03b;} .contact-links a[href*=youtube]{--c1:#ffb0a0;--c2:#ff7a7a;} .contact-links a[href*="/company/"]{--c1:#d9b8ff;--c2:#a583ff;}
+  .painel .btn-alarme{background:linear-gradient(135deg,#ffb03b,#ff5a3c);color:#1a0800;font-weight:800;}
   .painel .btn-video{background:linear-gradient(135deg,#ffd84d,#ff8a3b);color:#1a1200;font-weight:800;box-shadow:0 8px 24px -8px rgba(255,160,60,.6);}
   .vgrid:not(.todos) .vcard:nth-of-type(n+9){display:none;}
   #vmais{margin:20px auto 0;display:block;}
   #contato{padding:26px 0;border-top:1px solid var(--border);background:var(--bg-alt);}
   .contact-card{padding:20px;} .contact-card h2{font-size:1.2rem;} .contact-card p.role{margin-bottom:12px;}
   footer{padding:18px 0;}
-  @media (max-width:700px){.abas{width:100%;display:grid;grid-template-columns:1fr 1fr;} .abas button{padding:10px 8px;font-size:.88rem;} .avx>div{padding:10px 12px;font-size:.88rem;} .painel{padding-top:24px;} .vgrid:not(.todos) .vcard:nth-of-type(n+5){display:none;}}
+  @media (max-width:700px){.abas{width:100%;display:grid;grid-template-columns:1fr 1fr;} .abas button{padding:10px 8px;font-size:.88rem;} .abas button.destaque{grid-column:1/-1;order:-1;} .quadros .card{padding:14px;} .quadros .card h3{font-size:.95rem;} .quadros .card p{font-size:.84rem;} .avx>div{padding:10px 12px;font-size:.88rem;} .painel{padding-top:24px;} .vgrid:not(.todos) .vcard:nth-of-type(n+5){display:none;}}
+  .btn,.abas button,.vbar button,.contact-links a.pill,#vmais{display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+  .ic{width:19px;height:19px;flex:none;fill:#07121f;} .painel .btn .ic{width:21px;height:21px;} .contact-links .ic{width:21px;height:21px;}
 </style>
 </head>
 <body>
+<!-- Ícones: Bootstrap Icons 1.11.3, licença MIT -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell-fill" viewBox="0 0 16 16"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2m.995-14.901a1 1 0 1 0-1.99 0A5 5 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901"/></symbol><symbol id="i-building-fill" viewBox="0 0 16 16"><path d="M3 0a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h3v-3.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V16h3a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1zm1 2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5M4 5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM7.5 5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5m2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM4.5 8h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5m2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5"/></symbol><symbol id="i-calendar-check-fill" viewBox="0 0 16 16"><path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2m-5.146-5.146-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708"/></symbol><symbol id="i-chat-dots-fill" viewBox="0 0 16 16"><path d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></symbol><symbol id="i-collection-play-fill" viewBox="0 0 16 16"><path d="M2.5 3.5a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1zm2-2a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM0 13a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 16 13V6a1.5 1.5 0 0 0-1.5-1.5h-13A1.5 1.5 0 0 0 0 6zm6.258-6.437a.5.5 0 0 1 .507.013l4 2.5a.5.5 0 0 1 0 .848l-4 2.5A.5.5 0 0 1 6 12V7a.5.5 0 0 1 .258-.437"/></symbol><symbol id="i-envelope-fill" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></symbol><symbol id="i-exclamation-triangle-fill" viewBox="0 0 16 16"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></symbol><symbol id="i-file-earmark-text-fill" viewBox="0 0 16 16"><path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M4.5 9a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1z"/></symbol><symbol id="i-gear-wide-connected" viewBox="0 0 16 16"><path d="M7.068.727c.243-.97 1.62-.97 1.864 0l.071.286a.96.96 0 0 0 1.622.434l.205-.211c.695-.719 1.888-.03 1.613.931l-.08.284a.96.96 0 0 0 1.187 1.187l.283-.081c.96-.275 1.65.918.931 1.613l-.211.205a.96.96 0 0 0 .434 1.622l.286.071c.97.243.97 1.62 0 1.864l-.286.071a.96.96 0 0 0-.434 1.622l.211.205c.719.695.03 1.888-.931 1.613l-.284-.08a.96.96 0 0 0-1.187 1.187l.081.283c.275.96-.918 1.65-1.613.931l-.205-.211a.96.96 0 0 0-1.622.434l-.071.286c-.243.97-1.62.97-1.864 0l-.071-.286a.96.96 0 0 0-1.622-.434l-.205.211c-.695.719-1.888.03-1.613-.931l.08-.284a.96.96 0 0 0-1.186-1.187l-.284.081c-.96.275-1.65-.918-.931-1.613l.211-.205a.96.96 0 0 0-.434-1.622l-.286-.071c-.97-.243-.97-1.62 0-1.864l.286-.071a.96.96 0 0 0 .434-1.622l-.211-.205c-.719-.695-.03-1.888.931-1.613l.284.08a.96.96 0 0 0 1.187-1.186l-.081-.284c-.275-.96.918-1.65 1.613-.931l.205.211a.96.96 0 0 0 1.622-.434zM12.973 8.5H8.25l-2.834 3.779A4.998 4.998 0 0 0 12.973 8.5m0-1a4.998 4.998 0 0 0-7.557-3.779l2.834 3.78zM5.048 3.967l-.087.065zm-.431.355A4.98 4.98 0 0 0 3.002 8c0 1.455.622 2.765 1.615 3.678L7.375 8zm.344 7.646.087.065z"/></symbol><symbol id="i-grid-fill" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5z"/></symbol><symbol id="i-lightning-charge-fill" viewBox="0 0 16 16"><path d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09z"/></symbol><symbol id="i-linkedin" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></symbol><symbol id="i-patch-check-fill" viewBox="0 0 16 16"><path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708"/></symbol><symbol id="i-play-btn-fill" viewBox="0 0 16 16"><path d="M0 12V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2m6.79-6.907A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814z"/></symbol><symbol id="i-tools" viewBox="0 0 16 16"><path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708M3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></symbol><symbol id="i-youtube" viewBox="0 0 16 16"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></symbol></svg>
 <header class="site"><div class="wrap">
   <div class="brand"><span class="mark"><img src="logo.png" alt="OrtoLogic"></span> OrtoLogic Soluções em TI</div>
   <div class="abas" role="tablist" aria-label="Seções">
-    <button role="tab" id="aba-empresa" aria-controls="empresa" aria-selected="true">Quem somos</button>
-    <button role="tab" id="aba-papel" aria-controls="papel" aria-selected="false" tabindex="-1">Saia do papel</button>
-    <button role="tab" id="aba-ortofactory" aria-controls="ortofactory" aria-selected="false" tabindex="-1" class="destaque">▶ OrtoFactory e vídeos</button>
-    <button role="tab" id="aba-servicos" aria-controls="servicos" aria-selected="false" tabindex="-1">Fim do SAP MII e serviços</button>
+    <button role="tab" id="aba-empresa" aria-controls="empresa" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-building-fill"/></svg>Quem somos</button>
+    <button role="tab" id="aba-papel" aria-controls="papel" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-file-earmark-text-fill"/></svg>Saia do papel</button>
+    <button role="tab" id="aba-ortofactory" aria-controls="ortofactory" aria-selected="false" tabindex="-1" class="destaque"><svg class="ic" aria-hidden="true"><use href="#i-play-btn-fill"/></svg>OrtoFactory e vídeos</button>
+    <button role="tab" id="aba-validacoes" aria-controls="validacoes" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-patch-check-fill"/></svg>Validações atendidas</button>
+    <button role="tab" id="aba-nossos-servicos" aria-controls="nossos-servicos" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg>Nossos serviços</button>
+    <button role="tab" id="aba-servicos" aria-controls="servicos" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-exclamation-triangle-fill"/></svg>O SAP MII vai ser descontinuado. E agora?</button>
   </div>
 </div></header>
 <main>
@@ -235,7 +267,7 @@
     <div class="stat"><div class="n">13</div><div class="l">Países configurados, cada um no seu idioma</div></div>
     <div class="stat"><div class="n">100%</div><div class="l">Desenvolvimento próprio, do banco de dados às telas</div></div>
   </div>
-  <div class="cta-row"><button class="btn btn-primary" data-ir="ortofactory">▶ Conhecer o OrtoFactory</button><button class="btn btn-ghost" data-ir="papel">Sair do papel</button><button class="btn btn-ghost" data-ir="servicos">Resolver o fim do SAP MII</button></div>
+  <div class="cta-row"><button class="btn btn-primary" data-ir="ortofactory"><svg class="ic" aria-hidden="true"><use href="#i-gear-wide-connected"/></svg>Conhecer o OrtoFactory</button><button class="btn btn-ghost" data-ir="papel"><svg class="ic" aria-hidden="true"><use href="#i-file-earmark-text-fill"/></svg>Sair do papel</button><button class="btn btn-ghost" data-ir="servicos"><svg class="ic" aria-hidden="true"><use href="#i-exclamation-triangle-fill"/></svg>O SAP MII vai acabar. E agora?</button></div>
 </div></section>
 
 <section class="painel" id="papel" role="tabpanel" aria-labelledby="aba-papel" hidden><div class="wrap">
@@ -255,7 +287,7 @@
     <div class="card"><div class="icon">🏠</div><h3>Os dados são seus</h3><p>O sistema e o banco de dados ficam na sua infraestrutura.</p></div>
     <div class="card"><div class="icon">🧪</div><h3>Validação mais leve</h3><p>O sistema monta os roteiros de teste das receitas, dos formulários e das próprias telas.</p></div>
   </div>
-  <div class="cta-row"><button class="btn btn-video" data-ir="ortofactory">▶ Ver funcionando nos vídeos</button><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5519996277275?text=Ol%C3%A1%2C%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20OrtoFactory">Agendar uma demonstração</a></div>
+  <div class="cta-row"><button class="btn btn-video" data-ir="ortofactory"><svg class="ic" aria-hidden="true"><use href="#i-play-btn-fill"/></svg>Ver funcionando nos vídeos</button><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5519996277275?text=Ol%C3%A1%2C%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20OrtoFactory"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check-fill"/></svg>Agendar uma demonstração</a></div>
 </div></section>
 
 <section class="painel" id="ortofactory" role="tabpanel" aria-labelledby="aba-ortofactory" hidden><div class="wrap">
@@ -264,9 +296,9 @@
   <div id="videos">
     <div class="vbar">
       <input id="vbusca" type="search" placeholder="Procurar vídeo (ex.: FAT, auditoria, assinatura, amostras)" aria-label="Procurar vídeo">
-      <button type="button" class="on" data-f="todos">Todos (30)</button>
-      <button type="button" data-f="video">Vídeos (21)</button>
-      <button type="button" data-f="short">Shorts (9)</button>
+      <button type="button" class="on" data-f="todos"><svg class="ic" aria-hidden="true"><use href="#i-grid-fill"/></svg>Todos (30)</button>
+      <button type="button" data-f="video"><svg class="ic" aria-hidden="true"><use href="#i-play-btn-fill"/></svg>Vídeos (21)</button>
+      <button type="button" data-f="short"><svg class="ic" aria-hidden="true"><use href="#i-lightning-charge-fill"/></svg>Shorts (9)</button>
     </div>
     <div class="vgrid">
       <a class="vcard vfix" data-tipo="video" data-busca="apresentação da ortologic e do ortofactory ortofactory — mes e registro eletrônico de lote (ebr) para a indústria farmacêutica" href="https://youtu.be/ILEEOTiFsEg" target="_blank" rel="noopener">
@@ -451,7 +483,7 @@
       </a>
     </div>
     <p id="vnada" class="vnada">Nenhum vídeo com esse assunto. Veja todos no <a href="https://www.youtube.com/@OrtoLogic/videos" target="_blank" rel="noopener">canal da OrtoLogic no YouTube</a>.</p>
-    <button type="button" id="vmais" class="btn btn-ghost">Ver todos os vídeos</button>
+    <button type="button" id="vmais" class="btn btn-ghost"><svg class="ic" aria-hidden="true"><use href="#i-collection-play-fill"/></svg>Ver todos os vídeos</button>
   </div>
   <h2>O que ele faz</h2>
   <div class="grid">
@@ -462,19 +494,55 @@
     <div class="card"><div class="icon">🎓</div><h3>Pessoas habilitadas</h3><p>A operação exige a habilidade, e o sistema confere quem assina.</p></div>
     <div class="card"><div class="icon">🧾</div><h3>Dossiê do lote</h3><p>Pronto em PDF, com o histórico completo da ordem.</p></div>
   </div>
-  <div class="cta-row"><a class="btn btn-ghost" href="https://www.youtube.com/@OrtoLogic?sub_confirmation=1" target="_blank" rel="noopener">🔔 Inscrever-se no canal</a></div>
+  <div class="cta-row"><a class="btn btn-ghost" href="https://www.youtube.com/@OrtoLogic?sub_confirmation=1" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-bell-fill"/></svg>Inscrever-se no canal</a></div>
 </div></section>
 
-<section class="painel" id="servicos" role="tabpanel" aria-labelledby="aba-servicos" hidden><div class="wrap">
-  <h1>O SAP MII tem data para acabar. <span>Sua fábrica tem plano?</span></h1>
-  <p class="prazo"><strong>Dezembro de 2027:</strong> fim da manutenção principal, e a 15.5 é a última versão. Migrar não é atualizar: telas, lógicas e integrações precisam ser refeitas no sistema de destino.</p>
-  <div class="grid">
-    <div class="card"><div class="icon">🔎</div><h3>Avaliação do SAP MII, a preço fechado</h3><p>Em 2 a 3 semanas: inventário do que roda no MII, o que descartar, opções de destino e estimativa de esforço.</p></div>
-    <div class="card"><div class="icon">🚚</div><h3>Migração do SAP MII</h3><p>Para o SAP Digital Manufacturing, outro MES ou o OrtoFactory. Direto com a sua fábrica ou com a sua consultoria.</p></div>
+<section class="painel" id="validacoes" role="tabpanel" aria-labelledby="aba-validacoes" hidden><div class="wrap">
+  <h1>Validações <span>atendidas</span></h1>
+  <p class="lead">No OrtoFactory, o que vai para a produção é testado e aprovado antes, com registro de quem testou, quem aprovou e quando.</p>
+  <div class="quadros">
+    <div class="card"><div class="icon">💻</div><h3>Sistema</h3><p>Cada versão é testada tela por tela e requisito por requisito. A produção só abre depois da liberação.</p></div>
+    <div class="card"><div class="icon">📗</div><h3>Receitas</h3><p>A versão nova passa por testes de cada operação e do dossiê antes de chegar à produção.</p></div>
+    <div class="card"><div class="icon">📎</div><h3>Formulários anexos</h3><p>Checklists e formulários são testados campo a campo: limites, obrigatórios e assinaturas.</p></div>
+    <div class="card"><div class="icon">🧽</div><h3>Pontos cegos da limpeza</h3><p>Cada ponto difícil de limpar tem etiqueta e foto de referência, testadas e liberadas por duas pessoas.</p></div>
+    <div class="card"><div class="icon">🧾</div><h3>Dossiês de lotes</h3><p>A Qualidade aprova o dossiê em duas etapas, com duas pessoas diferentes.</p></div>
+    <div class="card"><div class="icon">🎓</div><h3>Pessoas</h3><p>Habilidade validada por outra pessoa e avaliação prática. Sem a habilidade exigida em dia, a assinatura é recusada após a carência.</p></div>
+    <div class="card"><div class="icon">⚙️</div><h3>Equipamentos</h3><p>FAT, SAT, IQ, OQ e PQ registrados e aprovados. Sem liberação, o equipamento não entra no lote.</p></div>
+    <div class="card"><div class="icon">📋</div><h3>Documentação de validação</h3><p>Modelos de URS, especificação funcional, matriz de rastreabilidade, IQ, OQ e PQ.</p></div>
+  </div>
+  <div class="cta-row"><button class="btn btn-video" data-ir="ortofactory"><svg class="ic" aria-hidden="true"><use href="#i-play-btn-fill"/></svg>Ver funcionando nos vídeos</button><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5519996277275?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20valida%C3%A7%C3%A3o%20com%20o%20OrtoFactory"><svg class="ic" aria-hidden="true"><use href="#i-chat-dots-fill"/></svg>Conversar sobre validação</a></div>
+</div></section>
+
+<section class="painel" id="nossos-servicos" role="tabpanel" aria-labelledby="aba-nossos-servicos" hidden><div class="wrap">
+  <h1>Nossos <span>serviços</span></h1>
+  <p class="lead">Do ERP à máquina, com a documentação que a inspeção pede. Direto com a sua fábrica ou como reforço da sua consultoria.</p>
+  <div class="quadros">
     <div class="card"><div class="icon">🔗</div><h3>Integração do ERP com a fábrica</h3><p>Ordens, consumos, estoques e dados das máquinas, com fila de reenvio quando um dos lados cai.</p></div>
     <div class="card"><div class="icon">📋</div><h3>Validação de sistemas (VSC)</h3><p>Requisitos, especificação, matriz de rastreabilidade, IQ, OQ e PQ, com testes executados e registrados.</p></div>
+    <div class="card"><div class="icon">🏭</div><h3>Implantação do OrtoFactory</h3><p>Receitas, formulários, integração e treinamento das equipes, até a entrada em operação.</p></div>
+    <div class="card"><div class="icon">🤝</div><h3>Reforço para consultorias</h3><p>Experiência em chão de fábrica regulado para completar a equipe do seu projeto.</p></div>
   </div>
-  <div class="cta-row"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5519996277275?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20a%20migra%C3%A7%C3%A3o%20do%20SAP%20MII">📱 Agendar 20 minutos</a><a class="btn btn-ghost" href="mailto:sergio.vieira@ortologic.com.br?subject=Migra%C3%A7%C3%A3o%20do%20SAP%20MII">✉️ Pedir a avaliação por e-mail</a></div>
+  <div class="cta-row"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5519996277275?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20os%20servi%C3%A7os%20da%20OrtoLogic"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Falar com a OrtoLogic</a><button class="btn btn-ghost" data-ir="servicos"><svg class="ic" aria-hidden="true"><use href="#i-exclamation-triangle-fill"/></svg>E o SAP MII?</button></div>
+</div></section>
+
+<section class="painel fim" id="servicos" data-tom="fim" role="tabpanel" aria-labelledby="aba-servicos" hidden><div class="wrap">
+  <p class="alarme">⚠ Contagem regressiva</p>
+  <h1>O SAP MII vai ser descontinuado. <span>E agora?</span></h1>
+  <p class="relogio"><strong id="diasmii">31/12/2027</strong> <span id="rotulomii">é o fim da manutenção principal do SAP MII</span></p>
+  <p class="lead">A 15.5 é a última versão. Não vem outra. E não existe botão de atualizar: telas, lógicas e integrações precisam ser refeitas em outro sistema.</p>
+  <h2>O que acontece com quem deixa para a última hora</h2>
+  <div class="quadros tres">
+    <div class="card"><div class="icon">🔥</div><h3>A falha chega sem aviso</h3><p>Uma integração para, a ordem não desce, o apontamento não sobe. E a plataforma já está no fim da linha.</p></div>
+    <div class="card"><div class="icon">⏳</div><h3>A fila só cresce</h3><p>Todas as fábricas com SAP MII têm a mesma data. Os especialistas são poucos, e os últimos esperam mais.</p></div>
+    <div class="card"><div class="icon">🧨</div><h3>A validação não encurta</h3><p>Em fábrica regulada, trocar o sistema exige testes e documentos. Correr aí custa caro na inspeção.</p></div>
+  </div>
+  <h2>A saída</h2>
+  <div class="quadros tres">
+    <div class="card"><div class="icon">🔎</div><h3>1. Avaliação, a preço fechado</h3><p>Em 2 a 3 semanas: o que roda no MII, o que descartar, os destinos possíveis e o esforço de cada um.</p></div>
+    <div class="card"><div class="icon">🗺️</div><h3>2. Plano com data</h3><p>Ordem de migração pelo risco de cada parte, com a fábrica rodando.</p></div>
+    <div class="card"><div class="icon">🚚</div><h3>3. Migração</h3><p>Para o SAP Digital Manufacturing, outro MES ou o OrtoFactory. Com a sua fábrica ou a sua consultoria.</p></div>
+  </div>
+  <div class="cta-row"><a class="btn btn-alarme" target="_blank" rel="noopener" href="https://wa.me/5519996277275?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20a%20migra%C3%A7%C3%A3o%20do%20SAP%20MII"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar 20 minutos</a><a class="btn btn-ghost" href="mailto:sergio.vieira@ortologic.com.br?subject=Migra%C3%A7%C3%A3o%20do%20SAP%20MII"><svg class="ic" aria-hidden="true"><use href="#i-envelope-fill"/></svg>Pedir a avaliação por e-mail</a></div>
 </div></section>
 </main>
 <section id="contato">
@@ -483,13 +551,12 @@
       <h2>OrtoLogic Soluções em TI</h2>
       <p class="role">Diretor Comercial</p>
       <div class="contact-links">
-        <a class="pill" href="https://wa.me/5519996277275" target="_blank" rel="noopener">📱 +55 19 99627-7275 (WhatsApp)</a>
-        <a class="pill" href="mailto:sergio.vieira@ortologic.com.br">✉️ sergio.vieira@ortologic.com.br</a>
+        <a class="pill" href="https://wa.me/5519996277275" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>+55 19 99627-7275 (WhatsApp)</a>
+        <a class="pill" href="mailto:sergio.vieira@ortologic.com.br"><svg class="ic" aria-hidden="true"><use href="#i-envelope-fill"/></svg>sergio.vieira@ortologic.com.br</a>
       </div>
       <div class="contact-links" style="margin-top:12px">
-        <a class="pill" href="https://www.linkedin.com/in/sergio-vieira-ortologic" target="_blank" rel="noopener">💼 Sérgio Vieira no LinkedIn</a>
-        <a class="pill" href="https://www.linkedin.com/company/ortologic" target="_blank" rel="noopener">🏢 OrtoLogic no LinkedIn</a>
-        <a class="pill" href="https://www.youtube.com/@OrtoLogic" target="_blank" rel="noopener">▶️ Canal da OrtoLogic no YouTube</a>
+        <a class="pill" href="https://www.linkedin.com/in/sergio-vieira-ortologic" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>Sérgio Vieira no LinkedIn</a>
+        <a class="pill" href="https://www.youtube.com/@OrtoLogic" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg>Canal da OrtoLogic no YouTube</a>
       </div>
     </div>
   </div>
@@ -515,6 +582,9 @@
   });
   document.querySelectorAll('[data-ir]').forEach(function(b){b.addEventListener('click',function(){ir(b.getAttribute('data-ir'));});});
   window.addEventListener('popstate',doEndereco); window.addEventListener('hashchange',doEndereco); doEndereco(); window.addEventListener('load',function(){if(location.hash!=='#contato')topo();});
+
+  var dias=Math.ceil((new Date(2027,11,31)-new Date())/864e5);
+  if(dias>0){document.getElementById('diasmii').textContent=dias.toLocaleString('pt-BR');document.getElementById('rotulomii').textContent='dias para o fim da manutenção principal do SAP MII, em dezembro de 2027';}
 
   var campo=document.getElementById('vbusca'), grade=document.querySelector('.vgrid'), mais=document.getElementById('vmais'), botoes=document.querySelectorAll('.vbar button'), tipo='todos', tudo=false;
   function limpo(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
