@@ -180,151 +180,92 @@
   .aviso-mii{background:linear-gradient(135deg,#ff8a3b,#ffcc33);color:#1a1200;padding:12px 0;font-size:.98rem;}
   .aviso-mii .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;justify-content:center;text-align:center;}
   .aviso-mii .btn{padding:8px 16px;background:#1a1200;color:#ffcc33;box-shadow:none;}
+
+  /* Abas */
+  header.site .wrap{padding:10px 24px;gap:16px;flex-wrap:wrap;}
+  .brand .mark{width:48px;height:48px;}
+  .abas{display:flex;gap:6px;flex-wrap:wrap;}
+  .abas button{padding:10px 16px;border-radius:10px;border:1px solid transparent;background:none;color:var(--text-dim);font:600 .93rem/1.2 inherit;font-family:inherit;cursor:pointer;}
+  .abas button:hover{color:var(--text);border-color:var(--border);}
+  .abas button[aria-selected=true]{color:var(--text);background:var(--card);border-color:var(--accent);}
+  .abas button.destaque{color:#06121f;background:linear-gradient(135deg,var(--accent),var(--accent-2));font-weight:800;}
+  .abas button.destaque[aria-selected=true]{box-shadow:0 0 0 3px rgba(59,167,255,.45);}
+  .abas button:focus-visible{outline:3px solid #ffd84d;outline-offset:2px;}
+  .painel{padding:38px 0 30px;min-height:46vh;}
+  .painel[hidden]{display:none;} .painel,#videos{scroll-margin-top:240px;}
+  .painel h1{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.2;margin:0 0 12px;font-weight:800;letter-spacing:-.4px;}
+  .painel h1 span{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .painel p.lead{color:var(--text-dim);font-size:1.05rem;margin:0 0 24px;max-width:760px;}
+  .painel h2{font-size:1.25rem;margin:30px 0 14px;}
+  .painel .grid{gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+  .painel .card{padding:18px;} .painel .card .icon{margin-bottom:10px;}
+  .painel .cta-row{justify-content:flex-start;margin-top:22px;}
+  .painel .stat-list{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+  .avx{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+  .avx>div{padding:11px 18px;border-top:1px solid var(--border);font-size:.95rem;}
+  .avx>.cab{border-top:0;font-weight:800;background:var(--card);} .avx .dep{background:rgba(34,197,143,.09);} .avx .ant{color:var(--text-dim);}
+  .prazo{border-left:4px solid #ffcc33;background:var(--card);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 20px;max-width:860px;}
+  .painel .btn{border:0;font-family:inherit;cursor:pointer;} .painel .btn-ghost{background:none;border:1px solid var(--border);}
+  .painel .btn-video{background:linear-gradient(135deg,#ffd84d,#ff8a3b);color:#1a1200;font-weight:800;box-shadow:0 8px 24px -8px rgba(255,160,60,.6);}
+  .vgrid:not(.todos) .vcard:nth-of-type(n+9){display:none;}
+  #vmais{margin:20px auto 0;display:block;}
+  #contato{padding:26px 0;border-top:1px solid var(--border);background:var(--bg-alt);}
+  .contact-card{padding:20px;} .contact-card h2{font-size:1.2rem;} .contact-card p.role{margin-bottom:12px;}
+  footer{padding:18px 0;}
+  @media (max-width:700px){.abas{width:100%;display:grid;grid-template-columns:1fr 1fr;} .abas button{padding:10px 8px;font-size:.88rem;} .avx>div{padding:10px 12px;font-size:.88rem;} .painel{padding-top:24px;} .vgrid:not(.todos) .vcard:nth-of-type(n+5){display:none;}}
 </style>
 </head>
 <body>
-
-<header class="site">
-  <div class="wrap">
-    <div class="brand"><span class="mark"><img src="logo.png" alt="OrtoLogic"></span> OrtoLogic Soluções em TI</div>
-    <nav class="top">
-      <a href="#sobre">Empresa</a>
-      <a href="#ortofactory">OrtoFactory</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#videos">Vídeos</a>
-      <a href="#contato">Contato</a>
-    </nav>
+<header class="site"><div class="wrap">
+  <div class="brand"><span class="mark"><img src="logo.png" alt="OrtoLogic"></span> OrtoLogic Soluções em TI</div>
+  <div class="abas" role="tablist" aria-label="Seções">
+    <button role="tab" id="aba-empresa" aria-controls="empresa" aria-selected="true">Quem somos</button>
+    <button role="tab" id="aba-papel" aria-controls="papel" aria-selected="false" tabindex="-1">Saia do papel</button>
+    <button role="tab" id="aba-ortofactory" aria-controls="ortofactory" aria-selected="false" tabindex="-1" class="destaque">▶ OrtoFactory e vídeos</button>
+    <button role="tab" id="aba-servicos" aria-controls="servicos" aria-selected="false" tabindex="-1">Fim do SAP MII e serviços</button>
   </div>
-</header>
-
-<div class="aviso-mii">
-  <div class="wrap">
-    <strong>⏳ O SAP MII sai da manutenção principal em dezembro de 2027.</strong> Sua fábrica já sabe para onde vai?
-    <a class="btn btn-primary" href="#servicos">Avaliar meu SAP MII</a>
+</div></header>
+<main>
+<section class="painel" id="empresa" role="tabpanel" aria-labelledby="aba-empresa"><div class="wrap">
+  <h1>Software e serviços para a <span>fábrica farmacêutica</span></h1>
+  <p class="lead">A OrtoLogic desenvolve o <strong>OrtoFactory</strong>, sistema MES com registro eletrônico de lote (EBR), e presta serviços de integração, migração e validação de sistemas. À frente dela, mais de 30 anos de experiência em tecnologia.</p>
+  <div class="stat-list">
+    <div class="stat"><div class="n">Part 11</div><div class="l">Desenhado para a 21 CFR Part 11 da FDA e as boas práticas da ANVISA</div></div>
+    <div class="stat"><div class="n">ALCOA+</div><div class="l">Integridade de dados em cada registro</div></div>
+    <div class="stat"><div class="n">13</div><div class="l">Países configurados, cada um no seu idioma</div></div>
+    <div class="stat"><div class="n">100%</div><div class="l">Desenvolvimento próprio, do banco de dados às telas</div></div>
   </div>
-</div>
+  <div class="cta-row"><button class="btn btn-primary" data-ir="ortofactory">▶ Conhecer o OrtoFactory</button><button class="btn btn-ghost" data-ir="papel">Sair do papel</button><button class="btn btn-ghost" data-ir="servicos">Resolver o fim do SAP MII</button></div>
+</div></section>
 
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Portfólio técnico</span>
-    <h1>Software de execução de manufatura<br>com <span>conformidade GMP</span> de verdade</h1>
-    <p class="lead">A OrtoLogic Soluções em TI desenvolveu o <strong>OrtoFactory</strong>, um sistema <strong>EBR/MES</strong> (Electronic Batch Record / Manufacturing Execution System) para <strong>chão de fábrica farmacêutico</strong> — da execução guiada em cada etapa da receita até a trilha de auditoria eletrônica, pensado desde o primeiro dia para a <strong>21 CFR</strong> Part 11 da <strong>FDA</strong> e os princípios <strong>ALCOA+</strong>.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#contato">Falar com o Diretor Comercial</a>
-      <a class="btn btn-ghost" href="#ortofactory">Conhecer o OrtoFactory</a>
-      <a class="btn btn-ghost" href="#servicos">🛠️ Migração de SAP MII</a>
-      <a class="btn btn-ghost" href="#videos">🎬 Ver os vídeos</a>
-    </div>
+<section class="painel" id="papel" role="tabpanel" aria-labelledby="aba-papel" hidden><div class="wrap">
+  <h1>Sua fábrica ainda libera lote <span>folha a folha?</span></h1>
+  <p class="lead">O papel atrasa a liberação, esconde o erro até a revisão e vira apontamento na inspeção. Com o OrtoFactory, o erro é barrado na hora do registro.</p>
+  <div class="avx">
+    <div class="cab">Com papel e planilhas</div><div class="cab dep">Com o OrtoFactory</div>
+    <div class="ant">A Qualidade confere o dossiê inteiro, página por página</div><div class="dep">A revisão por exceção aponta o que fugiu do padrão</div>
+    <div class="ant">O valor fora da faixa só aparece na revisão</div><div class="dep">O valor fora da faixa é recusado ou exige justificativa, na hora</div>
+    <div class="ant">Rasura, letra ilegível, assinatura faltando</div><div class="dep">Quem, quando, de onde, valor antes e depois: tudo na trilha</div>
+    <div class="ant">Logbooks e checklists avulsos</div><div class="dep">Formulários dentro da receita, montados pelo próprio setor</div>
+    <div class="ant">O ERP caiu, a produção espera</div><div class="dep">Os lançamentos ficam em fila e a produção continua</div>
   </div>
-</section>
-
-<section id="sobre">
-  <div class="wrap about-grid">
-    <div>
-      <h2 class="section-title">Sobre a OrtoLogic</h2>
-      <p class="section-sub">Consultoria e desenvolvimento de software especializada em sistemas de execução e conformidade regulatória para a indústria farmacêutica.</p>
-      <p style="color:var(--text-dim)">Projetamos e construímos o OrtoFactory do zero — arquitetura, banco de dados, backend, e cada tela da interface — como prova prática de que é possível entregar um MES robusto, auditável e orientado a objetos, sem depender de plataformas genéricas adaptadas às pressas para o chão de fábrica farmacêutico.</p>
-    </div>
-    <div class="stat-list">
-      <div class="stat"><div class="n">21 CFR</div><div class="l">Part 11 mapeado</div></div>
-      <div class="stat"><div class="n">ALCOA+</div><div class="l">Princípios de dados</div></div>
-      <div class="stat"><div class="n">13</div><div class="l">Idiomas suportados</div></div>
-      <div class="stat"><div class="n">100%</div><div class="l">Trilha de auditoria</div></div>
-    </div>
+  <h2>Contratação sem surpresa</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">👥</div><h3>Usuários ilimitados</h3><p>Licença por fábrica e por versão. Turno novo não custa mais.</p></div>
+    <div class="card"><div class="icon">🏠</div><h3>Os dados são seus</h3><p>O sistema e o banco de dados ficam na sua infraestrutura.</p></div>
+    <div class="card"><div class="icon">🧪</div><h3>Validação mais leve</h3><p>O sistema monta os roteiros de teste das receitas, dos formulários e das próprias telas.</p></div>
   </div>
-</section>
+  <div class="cta-row"><button class="btn btn-video" data-ir="ortofactory">▶ Ver funcionando nos vídeos</button><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5519996277275?text=Ol%C3%A1%2C%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20OrtoFactory">Agendar uma demonstração</a></div>
+</div></section>
 
-<section id="ortofactory" class="alt">
-  <div class="wrap">
-    <h2 class="section-title">O que é o OrtoFactory</h2>
-    <p class="section-sub">Um MES completo — da definição da receita até a assinatura eletrônica final — construído para conformidade regulatória para chão de fábrica farmacêutico.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="icon">✓</div>
-        <h3>Execução guiada de receitas</h3>
-        <p>Passo a passo controlado por fase e operação, sem margem para pular etapas obrigatórias de produção.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🔏</div>
-        <h3>Assinaturas eletrônicas</h3>
-        <p>Autenticação por login e senha em cada etapa crítica, com invalidação em cascata quando um dado assinado é alterado.</p>
-      </div>
-      <div class="card">
-        <div class="icon">📜</div>
-        <h3>Trilha de auditoria imutável</h3>
-        <p>Toda alteração de dado é registrada — quem, quando, de onde, valor antes e depois — sem exceção e sem perda mesmo em registros excluídos.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🌐</div>
-        <h3>Multi-idioma nativo</h3>
-        <p>Interface e documentos gerados em 13 línguas, com troca de idioma sem tocar em código.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🔗</div>
-        <h3>Integração com o ERP</h3>
-        <p>Importação de materiais, recursos e receitas, e movimentações de estoque sincronizadas com o ERP.</p>
-      </div>
-      <div class="card">
-        <div class="icon">📎</div>
-        <h3>Anexos dinâmicos</h3>
-        <p>Formulários de perguntas e respostas montados na tela pelo setor responsável, sem escrever código — aparecem dentro da própria execução da ordem, na fase que a receita determinar, com o mesmo rastro de auditoria de qualquer outro dado.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🧾</div>
-        <h3>Dossiê e PDFs protegidos</h3>
-        <p>Certificados e relatórios exportados com proteção criptográfica, prontos para auditoria regulatória.</p>
-      </div>
-    </div>
-    <div class="cta-row" style="margin-top:16px">
-      <a class="pill deck-link" href="https://youtu.be/ILEEOTiFsEg" target="_blank" rel="noopener">🎬 Assistir Apresentação Técnica (vídeo narrado em português)</a>
-      <a class="pill deck-link" href="https://youtu.be/J7mIMuF0suA" target="_blank" rel="noopener" lang="en">🎬 Watch the Technical Presentation (narrated video in English)</a>
-      <a class="pill deck-link" href="https://www.youtube.com/@OrtoLogic?sub_confirmation=1" target="_blank" rel="noopener">🔔 Inscreva-se no canal da OrtoLogic no YouTube</a>
-    </div>
-  </div>
-</section>
-
-<section id="servicos">
-  <div class="wrap">
-    <h2 class="section-title">Serviços: migração de SAP MII</h2>
-    <p class="section-sub">A manutenção principal do SAP MII termina em <strong>dezembro de 2027</strong> e a versão 15.5 é a última. A migração não é uma atualização: telas, lógicas e integrações precisam ser refeitas no sistema de destino. Quem começa cedo decide com calma; quem deixa para 2027 decide no susto.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="icon">🔎</div>
-        <h3>Avaliação do SAP MII — preço fechado</h3>
-        <p>Em 2 a 3 semanas: inventário de tudo o que roda no MII (transações, consultas, telas, agendamentos, integrações com o ERP e com as máquinas), complexidade de cada parte, o que pode ser descartado, opções de destino e estimativa de esforço. A decisão sobre 2027 sai do achismo e vai para o papel, com números.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🚚</div>
-        <h3>Migração do SAP MII</h3>
-        <p>Para o SAP Digital Manufacturing, para outro MES ou para o OrtoFactory, na indústria farmacêutica. Trabalho direto com a sua fábrica ou como reforço da equipe da sua consultoria ou parceiro SAP.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🔗</div>
-        <h3>Integração do ERP com o chão de fábrica</h3>
-        <p>Ordens, consumos, apontamentos, estoques e dados das máquinas conversando entre o ERP, o MES e os equipamentos, com fila de reenvio quando um dos lados cai e nada se perde.</p>
-      </div>
-      <div class="card">
-        <div class="icon">📋</div>
-        <h3>Validação de sistemas computadorizados</h3>
-        <p>Documentação de validação no padrão GMP: requisitos do usuário, especificação funcional, matriz de rastreabilidade, IQ, OQ e PQ, e testes executados e registrados, com assinatura eletrônica e trilha de auditoria conforme a Parte 11.</p>
-      </div>
-    </div>
-    <div class="cta-row" style="margin-top:16px">
-      <a class="btn btn-primary" href="https://wa.me/5519996277275?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20a%20migra%C3%A7%C3%A3o%20do%20SAP%20MII" target="_blank" rel="noopener">📱 Agendar 20 minutos pelo WhatsApp</a>
-      <a class="btn btn-ghost" href="mailto:sergio.vieira@ortologic.com.br?subject=Migra%C3%A7%C3%A3o%20do%20SAP%20MII">✉️ Pedir a avaliação por e-mail</a>
-    </div>
-  </div>
-</section>
-
-<!--VIDEOS-INICIO-->
-<section id="videos" class="alt">
-  <div class="wrap">
-    <h2 class="section-title">Vídeos</h2>
-    <p class="section-sub">Todos os vídeos da OrtoLogic: a apresentação primeiro e, depois, do mais recente ao mais antigo. Digite um assunto para encontrar o vídeo.</p>
+<section class="painel" id="ortofactory" role="tabpanel" aria-labelledby="aba-ortofactory" hidden><div class="wrap">
+  <h1>OrtoFactory: <span>do ERP à liberação do lote</span></h1>
+  <p class="lead">Execução guiada, assinatura eletrônica, trilha de auditoria, laboratórios, OEE e dossiê do lote em um só sistema, integrado ao ERP. Veja funcionando:</p>
+  <div id="videos">
     <div class="vbar">
       <input id="vbusca" type="search" placeholder="Procurar vídeo (ex.: FAT, auditoria, assinatura, amostras)" aria-label="Procurar vídeo">
-      <button type="button" class="on" data-f="todos">Todos (26)</button>
-      <button type="button" data-f="video">Vídeos (17)</button>
+      <button type="button" class="on" data-f="todos">Todos (30)</button>
+      <button type="button" data-f="video">Vídeos (21)</button>
       <button type="button" data-f="short">Shorts (9)</button>
     </div>
     <div class="vgrid">
@@ -333,6 +274,30 @@
         <span class="vdest">Apresentação da OrtoLogic e do OrtoFactory</span>
         <span class="vtit">OrtoFactory — MES e registro eletrônico de lote (EBR) para a indústria farmacêutica</span>
         <span class="vmeta"><span class="vselo vselo-video">Comece por aqui</span> 12/11/2026</span>
+      </a>
+      <a class="vcard" data-tipo="video" data-busca="ep. 8 · a amostra nos laboratórios a amostra sobe o prédio: protocolo, laboratórios, laudos e caixas de guarda | ep. 8" href="https://youtu.be/9JP90eIt4rA" target="_blank" rel="noopener">
+        <span class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/9JP90eIt4rA/hqdefault.jpg" alt=""><span class="vdur">4:03</span></span>
+        <span class="vdest">Ep. 8 · A amostra nos laboratórios</span>
+        <span class="vtit">A amostra sobe o prédio: protocolo, laboratórios, laudos e caixas de guarda | Ep. 8</span>
+        <span class="vmeta"><span class="vselo vselo-video">Vídeo</span> 21/12/2026</span>
+      </a>
+      <a class="vcard" data-tipo="video" data-busca="rdc 658/2022 e in 134: o que a anvisa pede dos sistemas computadorizados rdc 658/2022 e in 134: o que a anvisa pede dos sistemas computadorizados | gmp na prática" href="https://youtu.be/hnmfnBrHTqo" target="_blank" rel="noopener">
+        <span class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/hnmfnBrHTqo/hqdefault.jpg" alt=""><span class="vdur">2:03</span></span>
+        <span class="vdest">RDC 658/2022 e IN 134: o que a ANVISA pede dos sistemas computadorizados</span>
+        <span class="vtit">RDC 658/2022 e IN 134: o que a ANVISA pede dos sistemas computadorizados | GMP na prática</span>
+        <span class="vmeta"><span class="vselo vselo-video">Vídeo</span> 19/12/2026</span>
+      </a>
+      <a class="vcard" data-tipo="video" data-busca="ep. 7 · a amostra na produção onde a amostra nasce: coleta assinada, código automático e rastreabilidade | ep. 7" href="https://youtu.be/od2i0wPBFcI" target="_blank" rel="noopener">
+        <span class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/od2i0wPBFcI/hqdefault.jpg" alt=""><span class="vdur">4:35</span></span>
+        <span class="vdest">Ep. 7 · A amostra na produção</span>
+        <span class="vtit">Onde a amostra nasce: coleta assinada, código automático e rastreabilidade | Ep. 7</span>
+        <span class="vmeta"><span class="vselo vselo-video">Vídeo</span> 18/12/2026</span>
+      </a>
+      <a class="vcard" data-tipo="video" data-busca="ep. 6 · execução guiada um turno sem erro de preenchimento: execução guiada da receita no chão de fábrica | ep. 6" href="https://youtu.be/dQdJdZYgeYU" target="_blank" rel="noopener">
+        <span class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/dQdJdZYgeYU/hqdefault.jpg" alt=""><span class="vdur">4:34</span></span>
+        <span class="vdest">Ep. 6 · Execução guiada</span>
+        <span class="vtit">Um turno sem erro de preenchimento: execução guiada da receita no chão de fábrica | Ep. 6</span>
+        <span class="vmeta"><span class="vselo vselo-video">Vídeo</span> 16/12/2026</span>
       </a>
       <a class="vcard" data-tipo="video" data-busca="ep. 5 · visita da anvisa a visita da anvisa: trilha de auditoria, dossiê do lote e validação na tela | ep. 5" href="https://youtu.be/SSV75jgPpAg" target="_blank" rel="noopener">
         <span class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/SSV75jgPpAg/hqdefault.jpg" alt=""><span class="vdur">8:10</span></span>
@@ -486,26 +451,32 @@
       </a>
     </div>
     <p id="vnada" class="vnada">Nenhum vídeo com esse assunto. Veja todos no <a href="https://www.youtube.com/@OrtoLogic/videos" target="_blank" rel="noopener">canal da OrtoLogic no YouTube</a>.</p>
+    <button type="button" id="vmais" class="btn btn-ghost">Ver todos os vídeos</button>
   </div>
-</section>
-<script>
-(function(){
-  var campo=document.getElementById('vbusca'), botoes=document.querySelectorAll('.vbar button'), tipo='todos';
-  function filtrar(){
-    var t=(campo.value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''), n=0;
-    document.querySelectorAll('.vcard').forEach(function(c){
-      var b=c.getAttribute('data-busca').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-      var ok=(tipo==='todos'||c.getAttribute('data-tipo')===tipo)&&(!t||b.indexOf(t)>=0);
-      c.style.display=ok?'':'none'; if(ok)n++;
-    });
-    document.getElementById('vnada').style.display=n?'none':'block';
-  }
-  campo.addEventListener('input',filtrar);
-  botoes.forEach(function(b){b.addEventListener('click',function(){botoes.forEach(function(x){x.classList.remove('on');});b.classList.add('on');tipo=b.getAttribute('data-f');filtrar();});});
-})();
-</script>
-<!--VIDEOS-FIM-->
+  <h2>O que ele faz</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">✓</div><h3>Execução guiada</h3><p>Cada fase na ordem certa, sem pular etapa obrigatória.</p></div>
+    <div class="card"><div class="icon">🔏</div><h3>Assinatura eletrônica</h3><p>Dado assinado que muda derruba a assinatura e pede outra.</p></div>
+    <div class="card"><div class="icon">🔬</div><h3>Amostras e laboratórios</h3><p>Da coleta ao laudo, com a decisão final da Qualidade.</p></div>
+    <div class="card"><div class="icon">📈</div><h3>OEE e lead time</h3><p>Onde a linha perde tempo e quanto o lote espera.</p></div>
+    <div class="card"><div class="icon">🎓</div><h3>Pessoas habilitadas</h3><p>A operação exige a habilidade, e o sistema confere quem assina.</p></div>
+    <div class="card"><div class="icon">🧾</div><h3>Dossiê do lote</h3><p>Pronto em PDF, com o histórico completo da ordem.</p></div>
+  </div>
+  <div class="cta-row"><a class="btn btn-ghost" href="https://www.youtube.com/@OrtoLogic?sub_confirmation=1" target="_blank" rel="noopener">🔔 Inscrever-se no canal</a></div>
+</div></section>
 
+<section class="painel" id="servicos" role="tabpanel" aria-labelledby="aba-servicos" hidden><div class="wrap">
+  <h1>O SAP MII tem data para acabar. <span>Sua fábrica tem plano?</span></h1>
+  <p class="prazo"><strong>Dezembro de 2027:</strong> fim da manutenção principal, e a 15.5 é a última versão. Migrar não é atualizar: telas, lógicas e integrações precisam ser refeitas no sistema de destino.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🔎</div><h3>Avaliação do SAP MII, a preço fechado</h3><p>Em 2 a 3 semanas: inventário do que roda no MII, o que descartar, opções de destino e estimativa de esforço.</p></div>
+    <div class="card"><div class="icon">🚚</div><h3>Migração do SAP MII</h3><p>Para o SAP Digital Manufacturing, outro MES ou o OrtoFactory. Direto com a sua fábrica ou com a sua consultoria.</p></div>
+    <div class="card"><div class="icon">🔗</div><h3>Integração do ERP com a fábrica</h3><p>Ordens, consumos, estoques e dados das máquinas, com fila de reenvio quando um dos lados cai.</p></div>
+    <div class="card"><div class="icon">📋</div><h3>Validação de sistemas (VSC)</h3><p>Requisitos, especificação, matriz de rastreabilidade, IQ, OQ e PQ, com testes executados e registrados.</p></div>
+  </div>
+  <div class="cta-row"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5519996277275?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20a%20migra%C3%A7%C3%A3o%20do%20SAP%20MII">📱 Agendar 20 minutos</a><a class="btn btn-ghost" href="mailto:sergio.vieira@ortologic.com.br?subject=Migra%C3%A7%C3%A3o%20do%20SAP%20MII">✉️ Pedir a avaliação por e-mail</a></div>
+</div></section>
+</main>
 <section id="contato">
   <div class="wrap">
     <div class="contact-card">
@@ -523,13 +494,39 @@
     </div>
   </div>
 </section>
+<footer><div class="wrap">OrtoLogic Soluções em TI · www.ortologic.com.br</div></footer>
+<script>
+(function(){
+  var abas=[].slice.call(document.querySelectorAll('.abas button')), antigos={sobre:'empresa',videos:'ortofactory'};
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  function topo(){window.scrollTo({top:0,behavior:'instant'});}
+  function abrir(id,focar){
+    abas.forEach(function(b){var s=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!s;if(s&&focar)b.focus();});
+  }
+  function doEndereco(){
+    var h=location.hash.slice(1), id=antigos[h]||h;
+    if(!abas.some(function(b){return b.getAttribute('aria-controls')===id;})){if(h!=='contato')abrir('empresa');return;}
+    abrir(id); topo();
+  }
+  function ir(id,focar){history.pushState(null,'','#'+id);abrir(id,focar);topo();}
+  abas.forEach(function(b,i){
+    b.addEventListener('click',function(){ir(b.getAttribute('aria-controls'));});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d)ir(abas[(i+d+abas.length)%abas.length].getAttribute('aria-controls'),true);});
+  });
+  document.querySelectorAll('[data-ir]').forEach(function(b){b.addEventListener('click',function(){ir(b.getAttribute('data-ir'));});});
+  window.addEventListener('popstate',doEndereco); window.addEventListener('hashchange',doEndereco); doEndereco(); window.addEventListener('load',function(){if(location.hash!=='#contato')topo();});
 
-<footer>
-  <div class="wrap">
-    <div class="fmark">OrtoLogic Soluções em TI</div>
-    <div>www.ortologic.com.br — OrtoFactory e migração de SAP MII</div>
-  </div>
-</footer>
-
+  var campo=document.getElementById('vbusca'), grade=document.querySelector('.vgrid'), mais=document.getElementById('vmais'), botoes=document.querySelectorAll('.vbar button'), tipo='todos', tudo=false;
+  function limpo(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function filtrar(){
+    var t=limpo(campo.value||''), n=0, filtro=t||tipo!=='todos';
+    grade.classList.toggle('todos',!!(tudo||filtro)); mais.style.display=(tudo||filtro)?'none':'block';
+    document.querySelectorAll('.vcard').forEach(function(c){var ok=(tipo==='todos'||c.getAttribute('data-tipo')===tipo)&&(!t||limpo(c.getAttribute('data-busca')).indexOf(t)>=0);c.style.display=ok?'':'none';if(ok)n++;});
+    document.getElementById('vnada').style.display=n?'none':'block';
+  }
+  campo.addEventListener('input',filtrar); mais.addEventListener('click',function(){tudo=true;filtrar();});
+  botoes.forEach(function(b){b.addEventListener('click',function(){botoes.forEach(function(x){x.classList.remove('on');});b.classList.add('on');tipo=b.getAttribute('data-f');filtrar();});});
+})();
+</script>
 </body>
 </html>
